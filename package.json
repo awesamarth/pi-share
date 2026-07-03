@@ -1,0 +1,53 @@
+{
+  "name": "pi-share",
+  "version": "0.1.0",
+  "description": "Share sanitized Pi coding agent configuration through a Cloudflare-backed Pi extension",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-config",
+    "pi-share"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/awesamarth/pi-share#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awesamarth/pi-share.git"
+  },
+  "bugs": {
+    "url": "https://github.com/awesamarth/pi-share/issues"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply pi-share --local",
+    "db:migrate": "wrangler d1 migrations apply pi-share --remote"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ]
+  },
+  "files": [
+    "extensions",
+    "src",
+    "worker",
+    "migrations",
+    "wrangler.example.toml",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  }
+}

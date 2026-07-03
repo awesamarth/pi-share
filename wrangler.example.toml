@@ -1,0 +1,16 @@
+name = "pi-share"
+main = "worker/index.ts"
+compatibility_date = "2026-07-03"
+
+[[r2_buckets]]
+binding = "SHARES"
+bucket_name = "pi-share"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pi-share"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+MAX_BYTES = "5242880"
+UPLOADS_PER_HOUR = "30"
